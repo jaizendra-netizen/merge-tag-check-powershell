@@ -1,0 +1,10 @@
+{
+  "name": "MergeTagCheck",
+  "description": "PowerShell module: checks an email template's {{merge tags}} against a CSV: unknown tags, blank cells per tag and how many rows are ready to send.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

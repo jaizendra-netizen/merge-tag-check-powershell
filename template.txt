@@ -1,0 +1,5 @@
+Hi {{ first_name }},
+
+I noticed {{company}} is hiring a {{ role }}. Would it help to compare notes?
+
+{{first_name}}, I can send a short summary if useful.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MergeTagCheck | OneGTMLab</title>
+<meta name="description" content="PowerShell module: checks an email template&#x27;s {{merge tags}} against a CSV: unknown tags, blank cells per tag and how many rows are ready to send.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>MergeTagCheck</h1>
+<p>PowerShell module. Give it a text template with {{ merge_tags }} and the CSV you plan to merge it with, and it tells you which tags have no matching column, how many rows leave each tag blank, and how many rows are ready to send. Tags with a fallback syntax such as {{ name | there }} are not supported: that text is not recognised as a tag. It reads two files you give it and never sends anything.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/hyper-personalization">hyper-personalization</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">Install-Module MergeTagCheck
+</code></pre>
+<h2>Use</h2>
+<p>The template writes tags as {{ field_name }}: optional spaces inside the braces, then letters, digits and underscore. Tags are listed once each, in order of first use, and compared to the CSV header case-insensitively. A cell is blank when it is empty or only whitespace. A row is ready when every tag has a non-blank value, and a row is never ready if a tag has no column. The function also returns an object with Tags, UnknownTags, RowsTotal, RowsReady and Report.</p>
+<pre class="notranslate"><code class="notranslate">$ pwsh -NoProfile -Command "Import-Module ./MergeTagCheck; (Test-MergeTag -TemplatePath template.txt -CsvPath sample.csv).Report"
+Tags in template: 3
+Tag         Column  Blank rows
+first_name  yes     1
+company     yes     1
+role        yes     1
+Unknown tags (no such column): none
+Rows total: 5
+Rows ready: 2
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">pwsh -NoProfile -File tests/Test-MergeTagCheck.ps1
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/merge-tag-check-powershell">github.com/jaizendra-netizen/merge-tag-check-powershell</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
